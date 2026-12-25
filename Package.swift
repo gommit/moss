@@ -8,6 +8,7 @@ var products: [Product] = [
     .library(name: "LoopKit", targets: ["LoopKit"]),
     .library(name: "ControlKit", targets: ["ControlKit"]),
     .library(name: "ExportKit", targets: ["ExportKit"]),
+    .library(name: "StudioKit", targets: ["StudioKit"]),
 ]
 
 var targets: [Target] = [
@@ -15,6 +16,8 @@ var targets: [Target] = [
     .target(name: "LoopKit", dependencies: ["SongKit"]),
     .target(name: "ControlKit"),
     .target(name: "ExportKit", dependencies: ["SongKit"]),
+    .target(name: "StudioKit", dependencies: ["SongKit", "LoopKit", "ControlKit", "ExportKit"]),
+    .testTarget(name: "StudioKitTests", dependencies: ["StudioKit", "SongKit", "LoopKit", "ControlKit", "ExportKit"]),
     .testTarget(name: "SongKitTests", dependencies: ["SongKit"]),
     .testTarget(name: "LoopKitTests", dependencies: ["LoopKit", "SongKit"]),
     .testTarget(name: "ControlKitTests", dependencies: ["ControlKit"]),
@@ -26,7 +29,7 @@ products.append(.executable(name: "Moss", targets: ["MossApp"]))
 targets.append(
     .executableTarget(
         name: "MossApp",
-        dependencies: ["SongKit", "LoopKit", "ControlKit", "ExportKit"],
+        dependencies: ["SongKit", "LoopKit", "ControlKit", "ExportKit", "StudioKit"],
         exclude: ["IO/README.md"]
     )
 )
