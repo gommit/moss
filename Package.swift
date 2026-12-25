@@ -26,7 +26,8 @@ products.append(.executable(name: "Moss", targets: ["MossApp"]))
 targets.append(
     .executableTarget(
         name: "MossApp",
-        dependencies: ["SongKit", "LoopKit", "ControlKit", "ExportKit"]
+        dependencies: ["SongKit", "LoopKit", "ControlKit", "ExportKit"],
+        exclude: ["IO/README.md"]
     )
 )
 #endif
