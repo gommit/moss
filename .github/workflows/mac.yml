@@ -21,9 +21,13 @@ jobs:
           xcodebuild -version
           swift --version
       - name: Build the app
-        run: swift build 2>&1 | tee build.log
+        run: |
+          set -o pipefail
+          swift build 2>&1 | tee build.log
       - name: Test
-        run: swift test 2>&1 | tee test.log
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee test.log
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@v4
