@@ -4,7 +4,27 @@ A music tool for one young pianist with an Akai MPK Mini IV and a Mac. He plays 
 come back as a loop, and adds the next one on top. One screen, four lanes: Beats, Bass, Harmony and
 Melody. It opens ready to play the piano.
 
-## Run it
+## Download
+
+**[Download Moss.zip](https://github.com/gommit/moss/raw/claude/lucid-curie-f68cdk/download/Moss.zip)**
+(1.3 MB). It runs on any Mac with macOS 14 or newer, Apple silicon or Intel, and needs nothing else
+installed.
+
+1. Open `Moss.zip` in Downloads to unzip it, and drag **Moss** to Applications.
+2. Double-click Moss. macOS says it cannot check the app, because it is not from the App Store or
+   a registered developer. Click **Done**.
+3. Open **System Settings > Privacy & Security**, scroll down to "Moss was blocked", and click
+   **Open Anyway**. Confirm with your password or Touch ID.
+
+This is needed only once. After that Moss opens like any other app.
+
+Plug in a MIDI keyboard by USB and play: the keys are a piano at once. On an Akai MPK Mini IV the
+Record, Play/Stop and Undo buttons and the encoder work too. On another keyboard, open Settings
+(the gear), press **Teach** and then the button you want to use. See "Using it" below.
+
+`download/Moss.zip` is made by `scripts/package.sh`; copy `dist/Moss.zip` over it to update it.
+
+## Run it from source
 
 You need macOS 14 or newer and Xcode 15 or newer.
 
