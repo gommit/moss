@@ -11,6 +11,12 @@ You need macOS 14 or newer and Xcode 15 or newer.
 - Open `Package.swift` in Xcode, pick the **Moss** scheme and "My Mac", and press Run; or
 - run `swift run Moss` in Terminal.
 
+With only the Command Line Tools (no Xcode) and the macOS 27 SDK, the build stops at
+`plugin for module 'SwiftUIMacros' not found`: that SDK turns `@State` into a macro whose plugin
+ships only with Xcode. Build against an older SDK that the tools also install:
+
+    SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk swift run Moss
+
 There is no app bundle or Info.plist yet, so the Dock shows a plain icon. Nothing in version 1 needs
 one: MIDI input and sound output ask for no permission.
 
